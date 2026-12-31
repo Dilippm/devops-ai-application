@@ -6,14 +6,14 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/vishakhasadhwani/DevOps-Practice-Guide.git'
-    targetRevision: main
+    repoURL: 'https://github.com/Dilippm/devops-ai-application.git'
+    targetRevision: dev/v1.1/argocd
     path: gitops
   destination:
     server: 'https://kubernetes.default.svc'
     namespace: boutique
-  syncPolicy: {}
-  # syncPolicy:
-  #   automated:
-  #     prune: true
-  #     selfHeal: true
+  # syncPolicy: {}
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

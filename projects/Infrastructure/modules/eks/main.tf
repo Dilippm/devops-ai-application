@@ -34,7 +34,7 @@ resource "aws_iam_role_policy_attachment" "cluster_policy" {
 resource "aws_eks_cluster" "eks" {
   name     = var.cluster_name
   role_arn = aws_iam_role.eks_cluster_role.arn
-  version  = "1.34"
+  version  = "1.35"
 
   vpc_config {
     subnet_ids              = var.subnet_ids
@@ -105,6 +105,8 @@ resource "aws_eks_node_group" "node_group" {
   cluster_name    = aws_eks_cluster.eks.name
   node_group_name = var.node_group_name
   node_role_arn   = aws_iam_role.eks_node_role.arn
+  version = aws_eks_cluster.eks.version
+
   subnet_ids      = var.subnet_ids
 
   instance_types = var.instance_types

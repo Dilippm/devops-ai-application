@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: gateway
-          image: <AWS_ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/gateway:1ebec3729cd10fe1eeac6f0858fba58e2da07956
+          image: 484907528737.dkr.ecr.us-east-1.amazonaws.com/gateway:67351782bf2f6359ab5941b2bda5651dd70195c8
           ports:
             - containerPort: 3001
           env:
@@ -23,15 +23,15 @@ spec:
               value: development
             - name: PORT
               value: "3001"
-            - name: AUTH_SERVICE_URL
+            - name: AUTH_URL
               value: "http://auth:3002"
-            - name: PRODUCTS_SERVICE_URL
+            - name: PRODUCT_SERVICE_URL
               value: "http://product-service:3003"
             - name: ORDER_SERVICE_URL
               value: "http://order-service:3004"
-            - name: ORDERS_SERVICE_URL
+            - name: ORDERS_URL
               value: "http://orders:3005"
-            - name: USERS_SERVICE_URL
+            - name: USER_SERVICE_URL
               value: "http://user-service:3006"
 ---
 apiVersion: v1
